@@ -14,6 +14,9 @@ export default defineConfig({
             ],
             refresh: true,
             fonts: [
+                bunny('Noto Sans Myanmar', {
+                    weights: [400, 500, 600, 700],
+                }),
                 bunny('Quicksand', {
                     weights: [500, 600, 700],
                 }),

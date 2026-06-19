@@ -24,8 +24,8 @@ button:disabled,
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Quicksand', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Noto Sans Myanmar', 'Quicksand', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
     --color-brand-gold: #c9a227;
     --color-brand-gold-light: #ffc107;

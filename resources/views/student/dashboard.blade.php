@@ -1,12 +1,12 @@
 @extends('layouts.student')
 
-@section('title', 'Your journey')
+@section('title', __('app.student.your_journey'))
 
 @section('content')
     <div class="journey-header mb-8">
-        <p class="text-lg font-semibold text-[#1a7a2e]">Your path</p>
-        <h1 class="ds-text-heading text-3xl font-extrabold leading-tight">Week by week</h1>
-        <p class="ds-text-muted mt-2 text-base font-medium">Complete each week to unlock the next adventure.</p>
+        <p class="text-lg font-semibold text-[#1a7a2e]">{{ __('app.student.your_path') }}</p>
+        <h1 class="ds-text-heading text-3xl font-extrabold leading-tight">{{ __('app.student.week_by_week') }}</h1>
+        <p class="ds-text-muted mt-2 text-base font-medium">{{ __('app.student.week_by_week_desc') }}</p>
     </div>
 
     <div class="journey-path relative mx-auto max-w-sm pb-8">

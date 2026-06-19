@@ -113,7 +113,7 @@ class WeekManagementTest extends TestCase
             ->assertOk()
             ->assertSee('Week 2 · Quick Choose')
             ->assertSee('Week 2 · Speak Up')
-            ->assertSee('4 quizzes');
+            ->assertSee(trans_choice('app.admin.quizzes_assigned', 4, ['count' => 4]));
     }
 
     public function test_admin_can_assign_quiz_to_week(): void

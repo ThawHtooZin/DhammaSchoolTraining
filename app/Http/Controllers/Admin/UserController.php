@@ -27,7 +27,7 @@ class UserController extends Controller
     {
         User::query()->create($request->validated());
 
-        return redirect()->route('admin.users.index')->with('success', 'User created.');
+        return redirect()->route('admin.users.index')->with('success', __('flash.user_created'));
     }
 
     public function edit(User $user): View
@@ -45,7 +45,7 @@ class UserController extends Controller
 
         $user->update($data);
 
-        return redirect()->route('admin.users.index')->with('success', 'User updated.');
+        return redirect()->route('admin.users.index')->with('success', __('flash.user_updated'));
     }
 
     public function destroy(User $user): RedirectResponse
@@ -56,6 +56,6 @@ class UserController extends Controller
 
         $user->delete();
 
-        return redirect()->route('admin.users.index')->with('success', 'User deleted.');
+        return redirect()->route('admin.users.index')->with('success', __('flash.user_deleted'));
     }
 }

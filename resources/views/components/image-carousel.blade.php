@@ -1,7 +1,15 @@
 @props(['slides' => config('carousel.slides'), 'class' => ''])
 
+@php
+    $localizedSlides = collect($slides)->map(fn (array $slide) => [
+        ...$slide,
+        'title' => __($slide['title']),
+        'caption' => __($slide['caption']),
+    ])->values()->all();
+@endphp
+
 <div
-    x-data="imageCarousel({ slides: @js($slides) })"
+    x-data="imageCarousel({ slides: @js($localizedSlides) })"
     class="welcome-carousel relative w-full max-w-full overflow-hidden rounded-2xl shadow-lg ring-4 ring-[#1a7a2e]/30 sm:rounded-3xl {{ $class }}"
     @touchstart.passive="onTouchStart($event)"
     @touchend.passive="onTouchEnd($event)"
@@ -42,7 +50,7 @@
                 type="button"
                 @click="prev()"
                 class="welcome-carousel__nav welcome-carousel__nav--prev"
-                aria-label="Previous slide"
+                aria-label="{{ __('app.common.previous_slide') }}"
             >
                 <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
@@ -52,7 +60,7 @@
                 type="button"
                 @click="next()"
                 class="welcome-carousel__nav welcome-carousel__nav--next"
-                aria-label="Next slide"
+                aria-label="{{ __('app.common.next_slide') }}"
             >
                 <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
@@ -66,7 +74,7 @@
                         @click="goTo(index)"
                         class="h-2.5 rounded-full transition-all sm:h-3"
                         :class="current === index ? 'w-7 bg-[#ffc107] ring-2 ring-[#0d5c1a] sm:w-9' : 'w-2.5 bg-white/60 sm:w-3'"
-                        :aria-label="'Slide ' + (index + 1)"
+                        :aria-label="'{{ __('app.common.slide', ['number' => '']) }}'.replace('', index + 1)"
                         :aria-current="current === index ? 'true' : 'false'"
                     ></button>
                 </template>

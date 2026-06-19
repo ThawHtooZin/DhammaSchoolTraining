@@ -17,8 +17,8 @@
 
 <div data-question class="ds-card-muted mb-4 p-4">
     <div class="mb-2 flex justify-between">
-        <span class="ds-label" data-question-label>Question {{ is_numeric($qi) ? (int) $qi + 1 : '' }}</span>
-        <button type="button" data-remove-question class="text-sm text-red-600 {{ ($hideRemove ?? false) ? 'hidden' : '' }}">Remove</button>
+        <span class="ds-label" data-question-label>{{ __('app.admin.question_n', ['number' => is_numeric($qi) ? (int) $qi + 1 : '']) }}</span>
+        <button type="button" data-remove-question class="text-sm text-red-600 {{ ($hideRemove ?? false) ? 'hidden' : '' }}">{{ __('app.common.remove') }}</button>
     </div>
 
     <textarea
@@ -26,7 +26,7 @@
         rows="2"
         required
         class="ds-input"
-        placeholder="Question text"
+        placeholder="{{ __('app.admin.question_text_placeholder') }}"
     >{{ old("questions.$qi.question_text", $question['question_text'] ?? '') }}</textarea>
     @error("questions.$qi.question_text")
         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -37,8 +37,8 @@
         data-question-type
         class="ds-input mt-2"
     >
-        <option value="recording" @selected(old("questions.$qi.question_type", $question['question_type'] ?? 'recording') === 'recording')>Recording (Speak)</option>
-        <option value="multiple_choice" @selected(old("questions.$qi.question_type", $question['question_type'] ?? '') === 'multiple_choice')>Multiple choice (Choose)</option>
+        <option value="recording" @selected(old("questions.$qi.question_type", $question['question_type'] ?? 'recording') === 'recording')>{{ __('app.enums.question_recording_full') }}</option>
+        <option value="multiple_choice" @selected(old("questions.$qi.question_type", $question['question_type'] ?? '') === 'multiple_choice')>{{ __('app.enums.question_multiple_choice_full') }}</option>
     </select>
 
     <div data-mc-section class="mt-3 {{ $isMc ? '' : 'hidden' }}">
@@ -50,7 +50,7 @@
                         name="questions[{{ $qi }}][choices][{{ $ci }}]"
                         value="{{ old("questions.$qi.choices.$ci", $choice) }}"
                         class="ds-input flex-1"
-                        placeholder="Choice"
+                        placeholder="{{ __('app.admin.choice_placeholder') }}"
                         @disabled(! $isMc)
                     >
                     <label class="flex items-center gap-1 text-xs whitespace-nowrap text-[#3d5c42]">
@@ -63,12 +63,12 @@
                             @checked((string) old("questions.$qi.correct_option_index", $correctIndex) === (string) $ci)
                             @disabled(! $isMc)
                         >
-                        Correct
+                        {{ __('app.admin.correct') }}
                     </label>
                 </div>
             @endforeach
         </div>
-        <button type="button" data-add-choice class="mt-2 text-xs font-medium text-[#1a7a2e] hover:underline">+ Add choice</button>
+        <button type="button" data-add-choice class="mt-2 text-xs font-medium text-[#1a7a2e] hover:underline">{{ __('app.admin.add_choice') }}</button>
         @error("questions.$qi.choices")
             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
         @enderror

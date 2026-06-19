@@ -1,3 +1,11 @@
+const t = (key, fallback, replacements = {}) => {
+    let text = window.__?.[key] ?? fallback;
+    Object.entries(replacements).forEach(([placeholder, value]) => {
+        text = text.replace(placeholder, value);
+    });
+    return text;
+};
+
 function reindexQuestions(list) {
     list.querySelectorAll('[data-question]').forEach((questionEl, index) => {
         questionEl.querySelectorAll('[name]').forEach((field) => {
@@ -6,7 +14,7 @@ function reindexQuestions(list) {
 
         const label = questionEl.querySelector('[data-question-label]');
         if (label) {
-            label.textContent = `Question ${index + 1}`;
+            label.textContent = t('question_n', 'Question :number', { ':number': String(index + 1) });
         }
 
         const removeBtn = questionEl.querySelector('[data-remove-question]');
@@ -49,10 +57,10 @@ function bindChoiceControls(questionEl) {
         row.dataset.choice = '';
         row.className = 'flex items-center gap-2';
         row.innerHTML = `
-            <input type="text" name="questions[${qi}][choices][${choiceCount}]" class="ds-input flex-1" placeholder="Choice">
+            <input type="text" name="questions[${qi}][choices][${choiceCount}]" class="ds-input flex-1" placeholder="${t('choice', 'Choice')}">
             <label class="flex items-center gap-1 text-xs whitespace-nowrap text-[#3d5c42]">
                 <input type="radio" name="questions[${qi}][correct_option_index]" value="${choiceCount}" data-correct-option>
-                Correct
+                ${t('correct', 'Correct')}
             </label>
         `;
         choicesList.appendChild(row);
@@ -128,7 +136,7 @@ function initQuizForm(root) {
 
         if (invalidMc) {
             event.preventDefault();
-            window.alert('Each multiple choice question needs at least 2 options and one marked as correct.');
+            window.alert(t('mc_validation', 'Each multiple choice question needs at least 2 options and one marked as correct.'));
         }
     });
 }

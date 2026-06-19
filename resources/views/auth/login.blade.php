@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'Sign in — '.config('app.name'))
+@section('title', __('app.auth.sign_in_title', ['app' => config('app.name')]))
 
 @section('content')
     <main class="ds-page-bg flex min-h-screen items-center justify-center px-4 py-12">
@@ -11,15 +11,15 @@
                     alt="{{ config('app.name') }}"
                     class="mx-auto h-20 w-20 rounded-full object-contain ring-4 ring-[#ffc107]/40"
                 >
-                <h1 class="ds-text-heading mt-3 text-2xl font-bold">Sign in</h1>
-                <p class="ds-text-muted mt-1 text-base font-medium">Use your username and password.</p>
+                <h1 class="ds-text-heading mt-3 text-2xl font-bold">{{ __('app.auth.sign_in') }}</h1>
+                <p class="ds-text-muted mt-1 text-base font-medium">{{ __('app.auth.sign_in_prompt') }}</p>
             </div>
 
             <form method="POST" action="{{ route('login') }}" class="mt-6 space-y-4">
                 @csrf
 
                 <div>
-                    <label for="username" class="ds-label text-base">Username</label>
+                    <label for="username" class="ds-label text-base">{{ __('app.auth.username') }}</label>
                     <input
                         id="username"
                         name="username"
@@ -36,7 +36,7 @@
                 </div>
 
                 <div>
-                    <label for="password" class="ds-label text-base">Password</label>
+                    <label for="password" class="ds-label text-base">{{ __('app.auth.password') }}</label>
                     <input
                         id="password"
                         name="password"
@@ -58,16 +58,16 @@
                         @checked(old('remember'))
                         class="rounded border-[#c8e6c9] text-[#1a7a2e] focus:ring-[#ffc107]"
                     >
-                    Remember me
+                    {{ __('app.auth.remember_me') }}
                 </label>
 
                 <button type="submit" class="guest-btn-primary">
-                    Sign in
+                    {{ __('app.auth.sign_in') }}
                 </button>
             </form>
 
             <p class="mt-4 text-center text-base font-medium text-[#1a7a2e]">
-                <a href="{{ route('home') }}" class="font-bold hover:underline">Back to home</a>
+                <a href="{{ route('home') }}" class="font-bold hover:underline">{{ __('app.auth.back_to_home') }}</a>
             </p>
         </div>
     </main>

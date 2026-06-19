@@ -34,7 +34,7 @@ class WeekController extends Controller
 
         return redirect()
             ->route('admin.weeks.edit', $week)
-            ->with('success', 'Week created. Add quizzes below.');
+            ->with('success', __('flash.week_created'));
     }
 
     public function edit(Week $week): View
@@ -73,7 +73,7 @@ class WeekController extends Controller
 
         return redirect()
             ->route('admin.weeks.edit', $week)
-            ->with('success', 'Week updated.');
+            ->with('success', __('flash.week_updated'));
     }
 
     public function destroy(Week $week): RedirectResponse
@@ -82,6 +82,6 @@ class WeekController extends Controller
 
         return redirect()
             ->route('admin.weeks.index')
-            ->with('success', 'Week deleted. Linked quizzes are now unassigned.');
+            ->with('success', __('flash.week_deleted'));
     }
 }

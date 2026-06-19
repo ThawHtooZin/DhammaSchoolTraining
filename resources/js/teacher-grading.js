@@ -3,6 +3,7 @@ document.addEventListener('alpine:init', () => {
         maxPerQuestion: config.maxPerQuestion,
         quizTotal: config.quizTotal,
         marks: config.marks,
+        maxPerQuestionErrorTemplate: config.maxPerQuestionErrorTemplate ?? 'Max :max per question.',
 
         markValue(answerId) {
             const value = parseFloat(this.marks[answerId]);
@@ -28,7 +29,7 @@ document.addEventListener('alpine:init', () => {
             const value = this.markValue(answerId);
 
             if (value > this.maxPerQuestion + 0.001) {
-                return `Max ${this.formatMark(this.maxPerQuestion)} per question.`;
+                return this.maxPerQuestionErrorTemplate.replace(':max', this.formatMark(this.maxPerQuestion));
             }
 
             return '';

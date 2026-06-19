@@ -1,4 +1,6 @@
 document.addEventListener('alpine:init', () => {
+    const t = (key, fallback) => window.__?.[key] ?? fallback;
+
     Alpine.data('weekQuizManager', (config) => ({
         quizzes: config.quizzes,
         availableQuizzes: config.availableQuizzes,
@@ -26,10 +28,15 @@ document.addEventListener('alpine:init', () => {
         },
 
         formatTime(seconds) {
-            if (!seconds) return '—';
+            if (!seconds) return t('dash', '—');
             const mins = Math.floor(seconds / 60);
             const secs = seconds % 60;
             return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        },
+
+        formatQuestionsCount(count) {
+            const template = t('questions_count', ':count questions');
+            return template.replace(':count', count);
         },
 
         async addQuiz() {
@@ -47,7 +54,7 @@ document.addEventListener('alpine:init', () => {
 
             if (!response.ok) {
                 const data = await response.json().catch(() => ({}));
-                this.showFeedback(data.message ?? 'Could not add quiz.', 'error');
+                this.showFeedback(data.message ?? t('could_not_add_quiz', 'Could not add quiz.'), 'error');
                 return;
             }
 
@@ -57,11 +64,11 @@ document.addEventListener('alpine:init', () => {
                 (q) => q.id !== data.quiz.id,
             );
             this.selectedQuizId = '';
-            this.showFeedback('Quiz added to week.');
+            this.showFeedback(t('quiz_added', 'Quiz added to week.'));
         },
 
         async removeQuiz(quizId) {
-            if (!confirm('Remove this quiz from the week?')) return;
+            if (!confirm(t('remove_quiz_confirm', 'Remove this quiz from the week?'))) return;
 
             const response = await fetch(config.removeUrlTemplate.replace('__QUIZ__', quizId), {
                 method: 'DELETE',
@@ -72,7 +79,7 @@ document.addEventListener('alpine:init', () => {
             });
 
             if (!response.ok) {
-                this.showFeedback('Could not remove quiz.', 'error');
+                this.showFeedback(t('could_not_remove_quiz', 'Could not remove quiz.'), 'error');
                 return;
             }
 
@@ -84,7 +91,7 @@ document.addEventListener('alpine:init', () => {
                 this.availableQuizzes.sort((a, b) => a.title.localeCompare(b.title));
             }
 
-            this.showFeedback('Quiz removed from week.');
+            this.showFeedback(t('quiz_removed', 'Quiz removed from week.'));
         },
 
         dragStart(index) {
@@ -138,11 +145,11 @@ document.addEventListener('alpine:init', () => {
             this.saving = false;
 
             if (!response.ok) {
-                this.showFeedback('Could not save order.', 'error');
+                this.showFeedback(t('could_not_save_order', 'Could not save order.'), 'error');
                 return;
             }
 
-            this.showFeedback('Order saved.');
+            this.showFeedback(t('order_saved', 'Order saved.'));
         },
     }));
 });

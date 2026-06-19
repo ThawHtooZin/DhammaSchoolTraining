@@ -65,7 +65,7 @@ class WeekProgramSeedTest extends TestCase
         $this->actingAs($student)
             ->get(route('student.quizzes.show', $quiz))
             ->assertOk()
-            ->assertSee('Speak');
+            ->assertSee(__('app.enums.question_recording'));
     }
 
     public function test_play_view_includes_recording_questions(): void
@@ -76,7 +76,7 @@ class WeekProgramSeedTest extends TestCase
         $this->actingAs($student)
             ->get(route('student.quizzes.play', ['quiz' => $quiz, 'start' => 1]))
             ->assertOk()
-            ->assertSee('Speak');
+            ->assertSee(__('app.student.speak_record'));
     }
 
     private function programQuiz(int $weekNumber, int $slot): Quiz

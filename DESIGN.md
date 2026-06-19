@@ -1,5 +1,5 @@
 ---
-name: Dhamma School Yangon
+name: ဓမ္မစကူလ် ရန်ကုန်
 colors:
   surface: '#f5faf6'
   surface-dim: '#d6dade'

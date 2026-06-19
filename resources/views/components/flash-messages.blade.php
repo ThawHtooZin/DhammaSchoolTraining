@@ -1,6 +1,6 @@
 @if ($errors->any())
     <div class="ds-flash-error mb-4">
-        <p class="font-semibold">Please fix the errors below.</p>
+        <p class="font-semibold">{{ __('app.common.fix_errors') }}</p>
         <ul class="mt-2 list-disc space-y-1 pl-5">
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>

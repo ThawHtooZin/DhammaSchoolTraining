@@ -1,21 +1,21 @@
 @extends('layouts.staff')
 
-@section('title', 'Edit week — '.config('app.name'))
+@section('title', __('app.admin.edit_week_title', ['app' => config('app.name')]))
 
 @section('content')
     <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
             <x-staff-nav-trail
                 :items="[
-                    ['label' => 'Weeks', 'url' => route('admin.weeks.index')],
+                    ['label' => __('app.admin.weeks'), 'url' => route('admin.weeks.index')],
                     ['label' => $week->title],
                 ]"
-                title="Edit week"
+                :title="__('app.admin.edit_week')"
             />
-            <p class="ds-text-muted mt-1 text-sm">{{ $weekQuizzes->count() }} {{ str('quiz')->plural($weekQuizzes->count()) }} assigned</p>
+            <p class="ds-text-muted mt-1 text-sm">{{ trans_choice('app.admin.quizzes_assigned', $weekQuizzes->count(), ['count' => $weekQuizzes->count()]) }}</p>
         </div>
         <a href="{{ route('manage.quizzes.create') }}" class="ds-btn-secondary">
-            + Create new quiz
+            {{ __('app.admin.create_new_quiz') }}
         </a>
     </div>
 
@@ -26,7 +26,7 @@
                 @method('PUT')
                 @include('admin.weeks._form')
                 <button type="submit" class="ds-btn-primary mt-6 w-full">
-                    Save week details
+                    {{ __('app.admin.save_week_details') }}
                 </button>
             </form>
         </div>
@@ -44,14 +44,14 @@
             <div class="ds-card p-4 sm:p-6">
                 <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
                     <div>
-                        <h2 class="ds-text-heading text-lg font-semibold">Quizzes in this week</h2>
-                        <p class="ds-text-muted mt-1 text-sm">Add quizzes here and drag to reorder the student path.</p>
+                        <h2 class="ds-text-heading text-lg font-semibold">{{ __('app.admin.quizzes_in_week') }}</h2>
+                        <p class="ds-text-muted mt-1 text-sm">{{ __('app.admin.quizzes_in_week_help') }}</p>
                     </div>
                     <span
                         x-show="saving"
                         x-cloak
                         class="ds-chip ds-chip-green text-xs"
-                    >Saving order…</span>
+                    >{{ __('app.admin.saving_order') }}</span>
                 </div>
 
                 <div
@@ -67,7 +67,7 @@
                         x-model="selectedQuizId"
                         class="ds-input min-h-11 flex-1"
                     >
-                        <option value="">Choose a quiz to add…</option>
+                        <option value="">{{ __('app.admin.choose_quiz_to_add') }}</option>
                         <template x-for="quiz in availableQuizzes" :key="quiz.id">
                             <option :value="quiz.id" x-text="quiz.title"></option>
                         </template>
@@ -78,12 +78,12 @@
                         :disabled="!selectedQuizId"
                         class="ds-btn-primary disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                        Add to week
+                        {{ __('app.admin.add_to_week') }}
                     </button>
                 </div>
 
                 <p x-show="availableQuizzes.length === 0 && quizzes.length > 0" x-cloak class="ds-text-subtle mt-2 text-xs">
-                    All quizzes are already in this week.
+                    {{ __('app.admin.all_quizzes_assigned') }}
                 </p>
 
                 <div class="mt-6">
@@ -95,29 +95,29 @@
                                     <div class="min-w-0 flex-1">
                                         <p class="truncate font-medium">{{ $quiz['title'] }}</p>
                                         <p class="ds-text-subtle text-xs">
-                                            {{ $quiz['questions_count'] }} questions
-                                            · Time limit:
+                                            {{ trans_choice('app.student.questions_meta', $quiz['questions_count'], ['count' => $quiz['questions_count']]) }}
+                                            {{ __('app.admin.time_limit') }}
                                             @if ($quiz['time_limit_seconds'])
                                                 {{ gmdate('i:s', $quiz['time_limit_seconds']) }}
                                             @else
-                                                —
+                                                {{ __('app.common.dash') }}
                                             @endif
                                         </p>
                                     </div>
-                                    <a href="{{ $quiz['edit_url'] }}" class="text-sm font-medium text-[#1a7a2e] hover:underline">Edit</a>
+                                    <a href="{{ $quiz['edit_url'] }}" class="text-sm font-medium text-[#1a7a2e] hover:underline">{{ __('app.common.edit') }}</a>
                                 </li>
                             @endforeach
                         </ul>
                     @else
                         <div class="rounded-xl border-2 border-dashed border-[#c8e6c9] bg-[#f5faf6] p-8 text-center text-sm ds-text-subtle" x-show="!initialized">
-                            No quizzes yet. Pick one above or create a new quiz first.
+                            {{ __('app.admin.no_quizzes_yet') }}
                         </div>
                     @endif
 
                     <div x-show="initialized" x-cloak>
                         <template x-if="quizzes.length === 0">
                             <div class="rounded-xl border-2 border-dashed border-[#c8e6c9] bg-[#f5faf6] p-8 text-center text-sm ds-text-subtle">
-                                No quizzes yet. Pick one above or create a new quiz first.
+                                {{ __('app.admin.no_quizzes_yet') }}
                             </div>
                         </template>
 
@@ -140,24 +140,24 @@
                                     <div class="min-w-0 flex-1">
                                         <p class="truncate font-medium" x-text="quiz.title"></p>
                                         <p class="ds-text-subtle text-xs">
-                                            <span x-text="quiz.questions_count + ' questions'"></span>
-                                            · Time limit: <span x-text="formatTime(quiz.time_limit_seconds)"></span>
+                                            <span x-text="formatQuestionsCount(quiz.questions_count)"></span>
+                                            · {{ __('app.admin.time_limit') }} <span x-text="formatTime(quiz.time_limit_seconds)"></span>
                                         </p>
                                     </div>
 
                                     <div class="flex shrink-0 items-center gap-1 sm:hidden">
-                                        <button type="button" @click="moveUp(index)" :disabled="index === 0" class="rounded p-1 text-[#1a7a2e] disabled:opacity-30" aria-label="Move up">↑</button>
-                                        <button type="button" @click="moveDown(index)" :disabled="index === quizzes.length - 1" class="rounded p-1 text-[#1a7a2e] disabled:opacity-30" aria-label="Move down">↓</button>
+                                        <button type="button" @click="moveUp(index)" :disabled="index === 0" class="rounded p-1 text-[#1a7a2e] disabled:opacity-30" aria-label="{{ __('app.admin.move_up') }}">↑</button>
+                                        <button type="button" @click="moveDown(index)" :disabled="index === quizzes.length - 1" class="rounded p-1 text-[#1a7a2e] disabled:opacity-30" aria-label="{{ __('app.admin.move_down') }}">↓</button>
                                     </div>
 
                                     <div class="flex shrink-0 items-center gap-2">
-                                        <a :href="quiz.edit_url" class="hidden text-sm font-medium text-[#1a7a2e] hover:underline sm:inline">Edit</a>
+                                        <a :href="quiz.edit_url" class="hidden text-sm font-medium text-[#1a7a2e] hover:underline sm:inline">{{ __('app.common.edit') }}</a>
                                         <button
                                             type="button"
                                             @click="removeQuiz(quiz.id)"
                                             class="text-sm font-medium text-red-600 hover:underline"
                                         >
-                                            Remove
+                                            {{ __('app.common.remove') }}
                                         </button>
                                     </div>
                                 </li>
@@ -165,7 +165,7 @@
                         </ul>
 
                         <p x-show="quizzes.length > 0" class="ds-text-subtle mt-3 text-xs">
-                            Drag rows to change the order students see on the week path.
+                            {{ __('app.admin.drag_to_reorder') }}
                         </p>
                     </div>
                 </div>

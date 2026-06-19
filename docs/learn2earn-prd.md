@@ -1,8 +1,8 @@
 # Product Requirements Document (PRD)
 
-## Dhamma School Yangon — English Speaking Practice & Assessment Platform
+## ဓမ္မစကူလ် ရန်ကုန် — English Speaking Practice & Assessment Platform
 
-> **Note:** Product branded **Dhamma School Yangon** (repo folder may still be `DhammaSchoolTraining`). This PRD is the product source of truth for Phase 1 + Phase 2.
+> **Note:** Product branded **ဓမ္မစကူလ် ရန်ကုန်** (repo folder may still be `DhammaSchoolTraining`). This PRD is the product source of truth for Phase 1 + Phase 2.
 
 ### 1. Project Description
 
@@ -140,10 +140,10 @@
 
 ##### Module 12 — Branding & Marketing
 
-- Product name: **Dhamma School Yangon**.
+- Product name: **ဓမ္မစကူလ် ရန်ကုန်**.
 - Public home: logo, tagline (*Together we learn, together we succeed.*), image carousel, **Sign in** CTA, feature chips (Listen / Speak / Succeed).
 - Assets: `public/images/branding/`, `public/images/carousel/`, `config/branding.php`.
-- `APP_NAME=Dhamma School Yangon` in `.env.example`.
+- `APP_NAME=ဓမ္မစကူလ် ရန်ကုန်` in `.env.example`.
 
 ##### Module 13 — Week Management & Gamification (Phase 2) ✅
 
@@ -425,7 +425,7 @@
 |---------|--------|-------|
 | Username/password auth | ✅ Done | |
 | Role-based routing | ✅ Done | `CheckRole` middleware |
-| Dhamma School Yangon marketing home + carousel | ✅ Done | |
+| ဓမ္မစကူလ် ရန်ကုန် marketing home + carousel | ✅ Done | |
 | Student week journey + quiz path | ✅ Done | Phase 2 P2-E1 |
 | Week unlock by registration date | ✅ Done | `WeekUnlockService` |
 | Quiz time limit + auto-submit | ✅ Done | |
@@ -499,5 +499,5 @@ See `docs/phase-2-technical-design-and-tasks.md` and `docs/flows/phase-2-epic-1-
 | Question | Answer |
 |----------|--------|
 | **Why is this being built?** | To run structured English speaking assessments: students practice and submit spoken (and selected) answers; teachers grade consistently; admins manage users and quizzes — replacing ad-hoc tools and an unmaintainable vibe-coded codebase. |
-| **What is the development goal?** | Maintainable **Dhamma School Yangon** app with clear modules, enforced domain rules, services, tests, and PRD guardrails. |
+| **What is the development goal?** | Maintainable **ဓမ္မစကူလ် ရန်ကုန်** app with clear modules, enforced domain rules, services, tests, and PRD guardrails. |
 | **What is the expected result?** | Phase 1 + Phase 2 (week gamification) shipped; documented flows; 47+ automated tests on critical paths. |

@@ -1,6 +1,6 @@
-# Documentation Index — Dhamma School Yangon
+# Documentation Index — ဓမ္မစကူလ် ရန်ကုန်
 
-**Product:** Dhamma School Yangon — English speaking practice & assessment (Laravel 13)
+**Product:** ဓမ္မစကူလ် ရန်ကုန် — English speaking practice & assessment (Laravel 13)
 
 ---
 

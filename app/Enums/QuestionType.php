@@ -15,8 +15,8 @@ enum QuestionType: string
     public function label(): string
     {
         return match ($this) {
-            self::Recording => 'Speak',
-            self::MultipleChoice => 'Choose',
+            self::Recording => __('app.enums.question_recording'),
+            self::MultipleChoice => __('app.enums.question_multiple_choice'),
         };
     }
 

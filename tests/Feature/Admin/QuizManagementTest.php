@@ -96,7 +96,7 @@ class QuizManagementTest extends TestCase
             ->assertOk()
             ->assertSee('data-quiz-form', false)
             ->assertSee('name="questions[0][question_text]"', false)
-            ->assertSee('Save quiz');
+            ->assertSee(__('app.admin.save_quiz'));
     }
 
     public function test_create_quiz_shows_validation_errors(): void

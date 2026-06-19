@@ -31,7 +31,7 @@ class WeekJourneyTest extends TestCase
         $this->actingAs($student)
             ->get(route('student.dashboard'))
             ->assertOk()
-            ->assertSee('Week by week')
+            ->assertSee(__('app.student.week_by_week'))
             ->assertSee('Week 1 — Foundations');
     }
 
@@ -56,7 +56,7 @@ class WeekJourneyTest extends TestCase
             ->get(route('student.weeks.show', $week))
             ->assertOk()
             ->assertSee('Week 1 · Quiz 1')
-            ->assertSee('5 min limit')
-            ->assertSee('Choose');
+            ->assertSee(__('app.student.min_limit_meta', ['minutes' => 5]))
+            ->assertSee(__('app.enums.question_multiple_choice'));
     }
 }

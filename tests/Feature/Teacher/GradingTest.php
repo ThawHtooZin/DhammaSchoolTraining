@@ -34,11 +34,11 @@ class GradingTest extends TestCase
         $this->actingAs($teacher)
             ->get(route('teacher.submissions.show', $submission))
             ->assertOk()
-            ->assertSee('Quiz total: 10 marks')
-            ->assertSee('Quiz details (read-only)')
-            ->assertSee('Mark per question (max)')
+            ->assertSee(__('app.teacher.quiz_total_marks', ['marks' => 10]))
+            ->assertSee(__('app.teacher.quiz_details_readonly'))
+            ->assertSee(__('app.teacher.mark_per_question_max'))
             ->assertSee('5.00')
-            ->assertSee('Speaking answer — grade out of 5.00 marks max.');
+            ->assertSee(__('app.teacher.speaking_grade_hint', ['max' => '5.00']));
     }
 
     public function test_teacher_cannot_exceed_per_question_max(): void

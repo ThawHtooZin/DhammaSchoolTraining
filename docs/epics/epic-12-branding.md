@@ -8,7 +8,7 @@
 
 | Area | Detail |
 |------|--------|
-| Product name | **Dhamma School Yangon** (`APP_NAME`, `config/branding.php`) |
+| Product name | **ဓမ္မစကူလ် ရန်ကုန်** (`APP_NAME`, `config/branding.php`) |
 | Home | Logo, tagline, carousel, Sign in CTA, Listen/Speak/Succeed chips |
 | Assets | `public/images/branding/learn2earn_logo.png`, carousel banner + Unsplash slides |
 | Font | Quicksand via Vite |

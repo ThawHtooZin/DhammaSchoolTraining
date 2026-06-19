@@ -5,7 +5,7 @@
 @endphp
 
 @if (count($items) > 0)
-    <nav aria-label="Page path" {{ $attributes->merge(['class' => 'mb-4']) }}>
+    <nav aria-label="{{ __('app.common.page_path') }}" {{ $attributes->merge(['class' => 'mb-4']) }}>
         <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm ds-text-muted">
             @foreach ($items as $index => $item)
                 @if ($index > 0)

@@ -21,7 +21,7 @@ class WeekQuizController extends Controller
         $quiz = Quiz::query()->findOrFail($request->integer('quiz_id'));
 
         if ($quiz->week_id === $week->id) {
-            return response()->json(['message' => 'Quiz is already in this week.'], 422);
+            return response()->json(['message' => __('js.quiz_already_in_week')], 422);
         }
 
         $this->assignmentService->assign($week, $quiz);
@@ -37,14 +37,14 @@ class WeekQuizController extends Controller
     {
         $this->assignmentService->reorder($week, $request->input('quiz_ids'));
 
-        return response()->json(['message' => 'Order saved.']);
+        return response()->json(['message' => __('js.order_saved')]);
     }
 
     public function destroy(Week $week, Quiz $quiz): JsonResponse
     {
         $this->assignmentService->remove($week, $quiz);
 
-        return response()->json(['message' => 'Quiz removed from week.']);
+        return response()->json(['message' => __('js.quiz_removed')]);
     }
 
     /**

@@ -19,7 +19,7 @@
 | | |
 |---|---|
 | **Why** | Replace vibe-coded logic with enforced domain rules, services, and tests. |
-| **What** | **Dhamma School Yangon** platform: auth, roles, admin content, student attempts, teacher grading, responsive UI. |
+| **What** | **ဓမ္မစကူလ် ရန်ကုန်** platform: auth, roles, admin content, student attempts, teacher grading, responsive UI. |
 | **Result** | Maintainable Laravel app with PRD parity, Pest coverage on critical paths, and `docs/flows/` sequence docs. |
 
 ---

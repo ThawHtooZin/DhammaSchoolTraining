@@ -14,14 +14,14 @@ class LoginTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Sign in');
+            ->assertSee(__('app.home.sign_in_to_start'), false);
     }
 
     public function test_login_page_is_accessible_to_guests(): void
     {
         $this->get(route('login'))
             ->assertOk()
-            ->assertSee('Sign in');
+            ->assertSee(__('app.auth.sign_in'), false);
     }
 
     public function test_guest_cannot_access_authenticated_routes(): void

@@ -1,4 +1,6 @@
 document.addEventListener('alpine:init', () => {
+    const t = (key, fallback) => window.__?.[key] ?? fallback;
+
     Alpine.data('quizPlay', (config) => ({
         questions: config.questions,
         currentIndex: 0,
@@ -22,13 +24,25 @@ document.addEventListener('alpine:init', () => {
             return this.questions[this.currentIndex] ?? null;
         },
 
+        questionProgress() {
+            const template = t('question_progress', 'Question :current / :total');
+            return template
+                .replace(':current', this.currentIndex + 1)
+                .replace(':total', this.questions.length);
+        },
+
+        recordingProgress() {
+            const template = t('recording_progress', 'Recording: :seconds / 30 sec');
+            return template.replace(':seconds', this.recordSeconds);
+        },
+
         listen(text) {
             if (!('speechSynthesis' in window)) {
-                this.error = 'Text-to-speech is not supported in this browser.';
+                this.error = t('tts_not_supported', 'Text-to-speech is not supported in this browser.');
                 return;
             }
             const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'en-US';
+            utterance.lang = 'my-MM';
             speechSynthesis.speak(utterance);
         },
 
@@ -53,7 +67,7 @@ document.addEventListener('alpine:init', () => {
                 this.mediaRecorder = new MediaRecorder(stream);
                 this.mediaRecorder.ondataavailable = (e) => this.chunks.push(e.data);
                 this.mediaRecorder.onstop = () => {
-                    stream.getTracks().forEach((t) => t.stop());
+                    stream.getTracks().forEach((track) => track.stop());
                     const blob = new Blob(this.chunks, { type: 'audio/webm' });
                     if (this.previewUrl) URL.revokeObjectURL(this.previewUrl);
                     this.previewUrl = URL.createObjectURL(blob);
@@ -67,7 +81,7 @@ document.addEventListener('alpine:init', () => {
                     if (this.recordSeconds >= 30) this.stopRecording();
                 }, 1000);
             } catch {
-                this.error = 'Microphone access denied or unavailable.';
+                this.error = t('mic_denied', 'Microphone access denied or unavailable.');
             }
         },
 
@@ -90,7 +104,7 @@ document.addEventListener('alpine:init', () => {
             });
 
             if (!res.ok) {
-                this.error = 'Upload failed. Please try again.';
+                this.error = t('upload_failed', 'Upload failed. Please try again.');
                 return;
             }
 
@@ -125,12 +139,12 @@ document.addEventListener('alpine:init', () => {
             const q = this.currentQuestion;
 
             if (q.question_type === 'recording' && !q.audio_url) {
-                this.error = 'Please record an answer before continuing.';
+                this.error = t('record_before_continue', 'Please record an answer before continuing.');
                 return;
             }
 
             if (q.question_type !== 'recording' && (!q.selected_options || q.selected_options.length === 0)) {
-                this.error = 'Please select an answer before continuing.';
+                this.error = t('select_before_continue', 'Please select an answer before continuing.');
                 return;
             }
 
@@ -142,7 +156,6 @@ document.addEventListener('alpine:init', () => {
                 return;
             }
 
-            const duration = Math.round((Date.now() - this.startedAt) / 1000);
             await this.completeQuiz(false);
         },
 
@@ -176,7 +189,7 @@ document.addEventListener('alpine:init', () => {
             this.timeExpired = true;
             clearInterval(this.quizTimer);
             this.quizTimer = null;
-            this.error = 'Time is up! Submitting your quiz…';
+            this.error = t('time_up', 'Time is up! Submitting your quiz…');
             this.completeQuiz(true);
         },
 
@@ -194,7 +207,7 @@ document.addEventListener('alpine:init', () => {
 
             if (!res.ok) {
                 const err = await res.json().catch(() => ({}));
-                this.error = err.message || 'Could not complete quiz. Answer all questions.';
+                this.error = err.message || t('complete_failed', 'Could not complete quiz. Answer all questions.');
                 this.timeExpired = false;
                 return;
             }

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'name' => env('APP_NAME', 'Dhamma School Yangon'),
+    'name' => env('APP_NAME', 'ဓမ္မစကူလ် ရန်ကုန်'),
     'logo' => 'images/branding/dhammaschool-yangon-logo.jpg',
-    'tagline' => 'Learn, practice, and grow together.',
+    'tagline' => 'app.branding.tagline',
 ];

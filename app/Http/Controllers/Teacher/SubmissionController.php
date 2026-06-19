@@ -77,6 +77,6 @@ class SubmissionController extends Controller
 
         return redirect()
             ->route('teacher.submissions.show', $submission)
-            ->with('success', 'Grading saved.');
+            ->with('success', __('flash.grading_saved'));
     }
 }

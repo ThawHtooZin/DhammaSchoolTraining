@@ -1,4 +1,4 @@
-# Implementation Status — Dhamma School Yangon
+# Implementation Status — ဓမ္မစကူလ် ရန်ကုန်
 
 **Last updated:** UX polish (carousel, nav trails, quiz create fix)  
 **Docs index:** [docs/README.md](README.md)

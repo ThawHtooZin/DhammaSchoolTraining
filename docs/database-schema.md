@@ -1,7 +1,7 @@
 # Database Schema Reference
 
 **Rule:** One migration file per table. No bundled migrations.  
-**App:** Dhamma School Yangon · Laravel 13
+**App:** ဓမ္မစကူလ် ရန်ကုန် · Laravel 13
 
 ---
 

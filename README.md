@@ -1,4 +1,4 @@
-# Dhamma School Yangon
+# ဓမ္မစကူလ် ရန်ကုန်
 
 English speaking practice & assessment platform — Laravel 13, Tailwind v4, Alpine.js.
 

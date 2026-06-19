@@ -1,7 +1,7 @@
-# Client Demo Video Guide — Dhamma School Yangon
+# Client Demo Video Guide — ဓမ္မစကူလ် ရန်ကုန်
 
 **Purpose:** Screen recordings to walk the client through each role and major feature.  
-**App:** Dhamma School Yangon (responsive web — demo student flow on mobile width when possible).
+**App:** ဓမ္မစကူလ် ရန်ကုန် (responsive web — demo student flow on mobile width when possible).
 
 ---
 

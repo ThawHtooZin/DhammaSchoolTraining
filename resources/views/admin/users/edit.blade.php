@@ -1,10 +1,10 @@
 @extends('layouts.staff')
 
-@section('title', 'Edit user — '.config('app.name'))
+@section('title', __('app.admin.edit_user_title', ['app' => config('app.name')]))
 
 @section('content')
     <x-staff-nav-trail :items="[
-        ['label' => 'Users', 'url' => route('admin.users.index')],
+        ['label' => __('app.admin.users'), 'url' => route('admin.users.index')],
         ['label' => $user->username],
     ]" />
 
@@ -12,6 +12,6 @@
         @csrf
         @method('PUT')
         @include('admin.users._form')
-        <button type="submit" class="ds-btn-primary mt-6">Update</button>
+        <button type="submit" class="ds-btn-primary mt-6">{{ __('app.common.update') }}</button>
     </form>
 @endsection

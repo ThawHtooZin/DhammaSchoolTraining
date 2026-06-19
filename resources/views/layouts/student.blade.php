@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="my">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -12,6 +12,7 @@
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
+    <x-js-translations />
     @stack('scripts')
 </head>
 <body class="ds-page-bg antialiased">
@@ -38,13 +39,13 @@
                     class="student-nav-link {{ request()->routeIs('student.dashboard') ? 'student-nav-link--active' : '' }}"
                 >
                     <span class="text-2xl" aria-hidden="true">🏠</span>
-                    <span>Home</span>
+                    <span>{{ __('app.common.home') }}</span>
                 </a>
                 <form method="POST" action="{{ route('logout') }}" class="contents">
                     @csrf
                     <button type="submit" class="student-nav-link w-full">
                         <span class="text-2xl" aria-hidden="true">👋</span>
-                        <span>Log out</span>
+                        <span>{{ __('app.common.log_out') }}</span>
                     </button>
                 </form>
             </div>

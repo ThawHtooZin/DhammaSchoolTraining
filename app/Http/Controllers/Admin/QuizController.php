@@ -40,7 +40,7 @@ class QuizController extends Controller
             $validated['questions'],
         );
 
-        return redirect()->route('manage.quizzes.index')->with('success', 'Quiz created.');
+        return redirect()->route('manage.quizzes.index')->with('success', __('flash.quiz_created'));
     }
 
     public function edit(Quiz $quiz): View
@@ -59,13 +59,13 @@ class QuizController extends Controller
             $validated['questions'],
         );
 
-        return redirect()->route('manage.quizzes.index')->with('success', 'Quiz updated.');
+        return redirect()->route('manage.quizzes.index')->with('success', __('flash.quiz_updated'));
     }
 
     public function destroy(Quiz $quiz): RedirectResponse
     {
         $quiz->delete();
 
-        return redirect()->route('manage.quizzes.index')->with('success', 'Quiz deleted.');
+        return redirect()->route('manage.quizzes.index')->with('success', __('flash.quiz_deleted'));
     }
 }
